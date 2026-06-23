@@ -1,0 +1,25 @@
+{% extends 'biblioteca/base.html' %}
+
+{% block title %}Formulario Libro{% endblock %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-primary text-white">
+        <h4>{% if form.instance.pk %}Editar Libro{% else %}Nuevo Libro{% endif %}</h4>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="mt-3">
+                <button type="submit" class="btn btn-success">Guardar</button>
+                {% if form.instance.pk %}
+                <a href="{% url 'biblioteca:ver_libro' form.instance.slug %}" class="btn btn-secondary">Cancelar</a>
+                {%else%}
+                <a href="{% url 'biblioteca:inicio' %}" class="btn btn-secondary">Cancelar</a>
+                {%endif%}    
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

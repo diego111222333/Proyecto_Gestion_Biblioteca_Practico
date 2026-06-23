@@ -1,0 +1,62 @@
+{% extends "biblioteca/base.html" %}
+
+{% block title %}Autores - Biblioteca{% endblock %}
+
+{% block content %}
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Lista de Autores</h2>
+    {% if user.is_authenticated %}
+        <a href="{% url 'biblioteca:crear_autor' %}" class="btn btn-primary">+ Nuevo Autor</a>
+    {% endif %}
+</div>
+<div class="accordion" id="accordionExample">
+    {% for autor in autores%}
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{autor.id}}" aria-expanded="true" aria-controls="collapseOne">
+            {{autor}}
+        </button>
+        </h2>
+        <div id="collapse{{autor.id}}" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+        <div class="accordion-body">
+            <strong>Nombre Completo: {{autor.nombre}} {{autor.apellido}}</strong> 
+            <br> Nacionalidad: <code>{{autor.nacionalidad}}</code> <br>
+            Fecha de Nacimiento: {{autor.fecha_nacimiento}}<br>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'biblioteca:editar_autor' autor.id %}" class="btn btn-sm btn-warning">Editar</a>
+                {% endif %}
+                {% if user.is_staff %}
+                    <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#exampleModal{{autor.id}}">Eliminar</button>
+                {% endif %}
+        </div>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal{{autor.id}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">¿Estas seguro de eliminar al autor {{autor}}?</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Se Eliminara al autor {{autor}}
+          </div>
+          <div class="modal-footer">
+            <form method="POST" action="{% url 'biblioteca:eliminar_autor' autor.id%}">
+                {% csrf_token %}
+                <button class="btn btn-outline-danger text-muted" type="submit">Sí, eliminar</button>
+            </form>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="alert alert-primary" role="alert">
+        <h5 class="text-center">No hay autores registrados.</h5>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

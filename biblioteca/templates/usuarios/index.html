@@ -1,0 +1,26 @@
+{% extends "biblioteca/base.html" %}
+
+{% block title %}Usuarios - Biblioteca{% endblock %}
+
+{% block content %}
+
+
+<ul>
+    {%for usuario in usuarios %}
+        <div class="container">
+            <li>
+            Nombre de Usuario: {{usuario.username}} <br>
+            Nombre: {{usuario.first_name}} <br>
+            Apellido: {{usuario.last_name}} <br>
+            Correo/Email: {{usuario.email}} <br>
+            Tipo de usuario: {{usuario.usuario.get_tipo_usuario_display}}<br>
+            Estado: {{usuario.usuario.get_estado_display}}<br>
+            Fecha de entrada: {{usuario.date_joined}} <br>
+            <a class="btn btn-sm btn-info" href="{%url 'biblioteca:editar_usuario' usuario.usuario.id%}">Editar</a> 
+            <a class="btn btn-sm btn-danger" href="{%url 'biblioteca:eliminar_usuario' usuario.id%}">Eliminar</a> <hr>
+            </li>
+        </div>
+    {%endfor%}   
+</ul>
+
+{% endblock %}
